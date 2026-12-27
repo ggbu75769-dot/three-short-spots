@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave the collar up | Fieldnote Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#172624;color:#f2e9cf;max-width:1050px;margin:auto;padding:4vw;font:18px/1.5 Georgia,serif}small,nav,button,dt,footer,h3{font:700 .84rem/1.5 monospace;letter-spacing:.04em}h1{font-size:clamp(42px,7vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:normal;margin:.34em 0}header{display:flex;justify-content:space-between;border-bottom:1px solid;padding-bottom:1rem;color:#eab369}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start;gap:20px;margin:1.6rem 0}svg{width:100%;background:#213631;display:block}figure{margin:0}figcaption{font:15px/1.5 system-ui;margin-top:12px;color:#c5d5ca}section{background:#f2e9cf;color:#172624;padding:22px;box-shadow:6px 6px #0c1916}h2{font-weight:normal;margin:.3rem 0;font-size:1.75rem}button{border:1px solid #69796c;background:none;padding:11px;color:inherit;cursor:pointer}button[aria-pressed=true],button:hover{background:#eab369;color:#172624}nav{display:flex;gap:5px;flex-wrap:wrap;margin:27px 0 12px}dd{margin:2px 0 14px}dt{color:#903b25}summary{cursor:pointer;padding:12px 0;border-top:1px solid #82958b}details{margin-top:1rem}footer{margin:40px 0;color:#b5cdc4}p{max-width:70ch}strong{color:#eab369}
+</style>
+<header><small>QUAY LAUNDRY &nbsp; / &nbsp; NIGHT BOOK</small><small>NOV 1994</small></header>
+<h1>Leave the collar up</h1>
+<p>The woman from the ferry has one good coat. Every Monday she brings it in. Every Tuesday she comes back wearing a blanket to collect it.</p>
+<p>This Tuesday, a man brings back the blanket.</p>
+<nav aria-label="Shift"></nav>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 440 380" role="img" aria-label="Floor plan. A counter camera faces the front door. A ceiling rail moves coats across its view. The side door connects the press to the ferry steps.">
+<defs><pattern id="tile" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#40574e" fill="none"/></pattern></defs>
+<rect width="440" height="380" fill="url(#tile)"/>
+<path fill="#d0b371" opacity=".22" d="M72 91L190 325H380Z"/>
+<path d="M35 80H403V157M403 208V325H316M266 325H35Z M230 80V165M230 209V238H403" stroke="#f2e9cf" stroke-width="5" fill="none"/>
+<g fill="#c3d1bf" font-family="monospace" font-size="14">
+<text x="32" y="44">01 / PLAN</text><text x="239" y="44">FERRY STEPS →</text>
+<text x="280" y="130">HOT PRESS</text><text x="271" y="192">SIDE DOOR →</text><text x="246" y="357">FRONT DOOR</text>
+<text x="52" y="298">NIGHT DESK</text><text x="88" y="104">CAM 1</text>
+</g>
+<circle cx="72" cy="91" r="8" fill="#f59872"/>
+<rect x="65" y="165" width="145" height="42" rx="21" stroke="#eab369" stroke-width="3" fill="#1c3029"/>
+<text x="85" y="191" fill="#eab369" font-size="14" font-family="monospace">COAT RAIL</text>
+<path d="M122 265H195V230" stroke="#f2e9cf" stroke-width="12" fill="none"/>
+<circle id="mark" cx="160" cy="220" r="10" stroke="#14251f" stroke-width="3" fill="#ff9269"/>
+</svg><figcaption>Orange marks the day's task. The camera looks over the rail. Each time a long coat passes the lens, the front door disappears for two seconds. The bell still rings. The deck records the desk intercom.</figcaption>
+</figure>
+<section aria-live="polite"><small id="when"></small><h2 id="title"></h2><dl><dt>DAY / HANDS</dt><dd id="task"></dd><dt>DUSK / CUE</dt><dd id="cue"></dd><dt>NIGHT / TAPE &amp; PHONE</dt><dd id="night"></dd></dl></section></div>
+<details><summary>Try the first task · tag the coat</summary>
+<p>The tag goes through the maker's loop. Empty the pockets into a dish, check the lining, then pin the tag. Nothing on screen points at the collar.</p>
+<button id="pocket">Empty pockets</button> <button id="fold">Turn collar down</button> <button id="pin">Pin ticket 31</button>
+<p id="result" role="status">A wet navy coat hangs over the counter.</p></details>
+<details><summary>Design notes · cast, reveal and recovery</summary>
+<p><strong>Nell / ferry cook.</strong> Needs the coat for the night crossing. She hides half a ferry ticket beneath the collar because her brother takes her pay. Prompt topics: staff blankets, the price of a one-way ticket, which passengers eat free.</p>
+<p><strong>Ed / brother, night porter.</strong> Wants the ticket stub as proof that Nell left town. He saw her killed at the steps by the relief captain and accepted money to fake her departure. He knows how long a coat takes to travel past the camera. Prompt topics: laundry debts, repair bills, the difference between a sailing and a paid fare.</p>
+<p><strong>Rose / relief captain.</strong> Was billing for crew who never sailed. Nell kept the meal counts. Rose needs the discrepancy to disappear before the winter audit. Prompt topics: short rations, ticket colours, who collects the night bag.</p>
+<p><strong>Fair play.</strong> The player can miss the collar on Monday. On Thursday a snag in the rail turns it down. The matching ticket halves establish a planted record, not a murder. The statement and meal ledger are separate evidence. The last choice is who gets the original tape. No dialogue is scripted here.</p></details>
+<footer>FIELDNOTE LAB · ORIGINAL FICTION / INTERACTIVE DESIGN SAMPLE · WRITING AND CODE WITH OPENAI CODEX</footer>
+<script>
+const days=[
+['MON 07','Ticket 31',160,220,'Shake out the pockets over an enamel dish. Pin the claim number through the hanging loop. Nell asks for the collar to stay up.','The last wash knocks the copper pipe three times. Lock the press.','Run the tape past the evening rush. One bell per arrival. The ferry clerk calls to ask if Nell picked up her coat.'],
+['TUE 08','A warm blanket',193,256,'Weigh a folded blanket. Ed wants the deposit back. A wet rectangle on the scale smells of diesel.','A horn sounds from the steps. Ed leaves without his money.','A navy coat fills the picture. A bell rings twice. The clerk says Nell sailed this morning. Her coat is still on the rail.'],
+['WED 09','Two bells',292,312,'Polish the doorbell. Open the door slowly, then let it slam. Either way it rings once. Pull the rail past the lens and time the gap.','Rose comes in for the crew linen. She counts it twice.','Freeze the tape between the two chimes. Two different sleeves. The clerk asks how many blankets went out on Monday.'],
+['THU 10','Paper in the seam',184,166,'Unjam the rail by backing it up one hook. The collar catches. Under it is half a yellow passenger ticket, number 608.','A voice on the dock calls the last crossing. The ferry is tied up for repairs.','Watch Ed wind the rail by hand on Tuesday. The clerk reads out the number on the stub offered as proof Nell sailed. 608.'],
+['FRI 11','Winter rates',310,150,'Lift the press pad. Underneath is a meal tally marked in Nell’s hand. Compare the plates washed with the crew charged for breakfast.','Rose sends down a new pad before anyone asks for one.','The tape shows Rose entering behind Ed. The clerk checks the ticket book. Yellow tickets covered the outbound run. Tuesday’s outbound run was cancelled.'],
+['SAT 12','The second sleeve',390,186,'Rinse the ferry cuffs separately. One has a triangle of new stitching. Match it to the sleeve in the freeze-frame. Return the cuff to Rose.','Ed waits at the side door after the horn. Leave the desk light on.','Take Ed’s account of the killing at the steps over the office intercom. Mark the time on the tape. The clerk calls back. A body has been found downstream.'],
+['SUN 13','One copy',98,265,'Thread a blank cassette into the second deck. Copy the tape. Label each by hand. Slide the ticket and the ledger into the envelope with the original.','Rose arrives at the front. The clerk waits at the steps. The coat crosses the lens.','Choose a door. The copy loses the fine seam detail. The final call plays back the sound of the door you chose, then the line goes dead.']
+];
+const el=id=>document.getElementById(id),nav=document.querySelector('nav');
+days.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0].slice(0,3);b.onclick=()=>{for(let v of nav.children)v.setAttribute('aria-pressed',v===b);['when','title','task','cue','night'].forEach((k,j)=>el(k).textContent=d[[0,1,4,5,6][j]]);el('mark').setAttribute('cx',d[2]);el('mark').setAttribute('cy',d[3])};nav.append(b)});nav.firstChild.click();
+let emptied=false,found=false,pinned=false;
+el('pocket').onclick=()=>{if(pinned)return;emptied=true;el('result').textContent='Two coins. One rusted hairpin. The hem is dry.'};
+el('fold').onclick=()=>{if(!pinned)found=true;el('result').textContent=pinned?'The coat is out of reach on the rail.':'Half a yellow ferry ticket, folded twice. Number 608.'};
+el('pin').onclick=()=>{if(!emptied){el('result').textContent='A coin taps the counter. Empty the pockets first.';return}pinned=true;el('result').textContent=found?'Coat filed. Ticket 608 stays tucked in the collar.':'Coat filed. Something crackles inside the collar.'};
+</script></html>
