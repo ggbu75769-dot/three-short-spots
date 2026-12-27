@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The box that doubled Tuesday’s takings</title>
+<style>
+body{margin:0 auto;padding:3rem 5%;max-width:670px;color:#192d3d;background:#fffaf2;font:1.22rem/1.6 Georgia,serif}h1{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:-.045em;line-height:1.03;margin:.45em 0}small,th,button,footer,caption,label{font:600 .92rem/1.5 system-ui,sans-serif}aside{border-block:2px solid;padding:1rem 0}table{width:100%;text-align:left;border-collapse:collapse;margin:.75rem 0}td,th{border-bottom:1px solid #bdc8c9;padding:.35rem}caption{text-align:left;margin-top:.7rem}select{padding:.4rem;font:inherit;color:inherit}output{display:block;color:#8e3114;font-weight:bold}a{color:#0d6061}code{font-size:.85em}footer{border-top:1px solid;padding:1rem 0}
+</style>
+<article>
+<small>FIELDNOTE LAB &nbsp; / &nbsp; SQL &nbsp; / &nbsp; 01</small>
+<h1>The box that doubled Tuesday’s takings</h1>
+<p>A print shop sells a hundred postcards for $42. The customer pays half up front and half on collection. The printer packs the cards into a box. The till says $42. So does the sales dashboard.</p>
+<p>Then the customer asks for two boxes, one for each office.</p>
+<p>The dashboard now says $84.</p>
+<p>Here’s a tiny version of that report. Change the number of boxes. Leave the payments alone.</p>
+<aside>
+<label>Boxes on job 81 &nbsp; <select><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+<table><caption>Rows after joining payments to parcels by job number</caption><thead><tr><th>Receipt</th><th>Box</th><th>Amount</th></tr></thead><tbody></tbody></table>
+<output aria-live="polite"></output>
+</aside>
+<h2>Read one row aloud</h2>
+<p>“Receipt 1, box 10, twenty-one dollars.” Try saying what that means. Did the first payment buy the first box? Nobody recorded that. The two records share a job number. That’s the entire relationship.</p>
+<p>Each receipt meets every box. At two boxes, the same $21 deposit appears twice. So does the balance.</p>
+<h2>The fix that loses $21</h2>
+<p>A tempting edit is <code>SUM(DISTINCT cents)</code>. It removes repeated amounts. Both receipts happen to be for $21, so the deposit and the balance collapse into a single payment. Change the second receipt to $23 and that faulty query suddenly looks fixed. A test suite with different prices on every row would let it through.</p>
+<h2>Decide what the report counts</h2>
+<p>We want one row per paid job. Add up the receipts by job number. Separately, count the parcels by job number. Join those two results. Now a job can have a thousand boxes and still bring in exactly $42.</p>
+<p>Try zero boxes, too. An inner join drops the job entirely before the first package ships. Starting from the payment totals and using a left join keeps the money on the dashboard. Only the missing parcel count should become zero. A report that also needs unpaid jobs would start from the jobs table instead.</p>
+<p><a href="print-run.sql">Run both queries</a>. The amounts in the file are cents. The first query returns 4, 8400 and 2100. The second returns job 81, 4200 cents and two boxes.</p>
+<footer>Fictional data. The interactive table illustrates the join in JavaScript. Both SQL queries were checked separately with SQLite 3.40.1 across four box counts and two payment pairs. Writing and code assisted by OpenAI Codex.</footer>
+</article>
+<script>
+const boxes=document.querySelector('select'),rows=document.querySelector('tbody'),answer=document.querySelector('output');
+function show(){
+ const n=Number(boxes.value);rows.replaceChildren();
+ for(let id of [1,2])for(let i=0;i<n;i++){
+  const row=rows.insertRow();for(let item of [id,i+10,'$21'])row.insertCell().textContent=item;
+ }
+ answer.textContent=n?'Joined sum $'+(42*n)+' · Distinct amounts $21 · Paid $42':'No matching rows. Both sums are NULL. Paid $42.';
+}
+boxes.addEventListener('change',show);show();
+</script></html>
