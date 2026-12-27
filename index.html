@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three short spots • Fieldnote Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#141316;color:#fff9ee;font:16px/1.45 Arial,sans-serif;max-width:1140px;margin:auto;padding:32px 5%}header{border-bottom:1px solid #625b52;margin-bottom:24px}small{color:#e4cb9a;letter-spacing:.15em}h1{font:normal clamp(36px,6vw,76px)/1 Georgia,serif;letter-spacing:-.047em;margin:.35em 0}main{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}article{min-width:0}video{background:#262327;display:block;width:100%;aspect-ratio:9/16;border-radius:12px}h2{font:normal 26px Georgia,serif;margin:14px 0 0}p{margin:8px 0 20px;color:#d6cfc5}footer{border-top:1px solid #625b52;padding:18px 0;color:#c2b8ab;font-size:14px}a{color:#f8d599}@media(max-width:700px){main{grid-template-columns:1fr}video{max-height:70vh;width:auto;max-width:100%;margin:auto}}
+</style></head><body>
+<header><small>FIELDNOTE LAB &nbsp; / &nbsp; SPEC FILMS</small><h1>Three short spots</h1><p>Ten seconds each. Turn the sound on for the second one.</p></header>
+<main>
+<article id="tea"><video controls playsinline preload="none" poster="tea.jpg" src="tea.mp4" aria-label="A delayed departure leaves time for a second cup of chai"></video><h2>01 &nbsp; Platform 04</h2><p>What could make a delay good news? A hot cup on a wet platform. <a href="tea.mp4">MP4</a></p></article>
+<article id="crisp"><video controls playsinline preload="none" poster="crisp.jpg" src="crisp.mp4" aria-label="A sound check ends in an explosion of chilli lime chips"></video><h2>02 &nbsp; CRK!</h2><p>Three beats of a sound check. The fourth is a mouthful of corn chips. <a href="crisp.mp4">MP4</a></p></article>
+<article id="clock"><video controls playsinline preload="none" poster="clock.jpg" src="clock.mp4" aria-label="The light comes up before a bedside clock chimes"></video><h2>03 &nbsp; Morrow</h2><p>Five seconds until the alarm. Let the light wake the room first. <a href="clock.mp4">MP4</a></p></article>
+</main><footer>Original concepts for fictional products. AI-assisted development with OpenAI Codex, Canvas animation, synthesized sound design and FFmpeg. No client footage or stock music.</footer>
+<script>for(const v of document.querySelectorAll('video'))v.onplay=()=>{for(const other of document.querySelectorAll('video'))if(v!==other)other.pause()}</script>
+</body></html>
